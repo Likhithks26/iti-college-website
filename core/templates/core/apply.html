@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl font-bold text-center text-iti-blue mb-8">Online Admission Application</h1>
+        <p class="text-center text-gray-600 mb-8">Fill in your details accurately. Fields marked with * are mandatory.</p>
+
+        <div class="bg-iti-bg p-8 rounded-xl card-shadow">
+            
+            <form method="post" action="{% url 'apply' %}">
+                {% csrf_token %} {% if form.errors and not form.non_field_errors %}
+                    <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100" role="alert">
+                        Please correct the errors below.
+                    </div>
+                {% endif %}
+                {% if form.non_field_errors %}
+                    <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-100" role="alert">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                {% for field in form %}
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="{{ field.id_for_label }}">
+                        {{ field.label }}{% if field.field.required %}*{% endif %}
+                    </label>
+                    {{ field }}
+                    
+                    {% if field.widget_type != 'select' %}
+                        <style>#{{ field.id_for_label }} { 
+                            width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; 
+                            border-radius: 0.5rem; background-color: white; 
+                            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+                        </style>
+                    {% endif %}
+                    
+                    {% for error in field.errors %}
+                        <p class="text-red-500 text-xs italic mt-1">{{ error }}</p>
+                    {% endfor %}
+                    
+                    {% if field.help_text %}
+                        <p class="text-gray-500 text-xs mt-1">{{ field.help_text }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                
+                <div class="flex items-center justify-between mt-8">
+                    <button type="submit" class="px-6 py-3 bg-iti-light text-white font-semibold rounded-lg hover:bg-iti-blue transition duration-300 card-shadow">
+                        Submit Application
+                    </button>
+                    <a href="{% url 'home' %}" class="inline-block align-baseline font-bold text-sm text-iti-blue hover:text-iti-light">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock content %}

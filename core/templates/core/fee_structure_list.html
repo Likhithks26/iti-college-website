@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="text-3xl font-bold mb-8 text-gray-800">Fee Structure</h1>
+    
+    {% if fees %}
+        <div class="space-y-10">
+            {% comment %} 
+                Group the fees by trade name for a cleaner display. 
+                This logic relies on your 'fees' queryset being ordered by 'trade__name'.
+            {% endcomment %}
+            {% regroup fees by trade as trade_list %}
+
+            {% for trade in trade_list %}
+                <div class="bg-gray-50 p-6 rounded-lg shadow-xl border-t-4 border-blue-500">
+                    <h2 class="text-2xl font-bold text-blue-700 mb-4">{{ trade.grouper.name }}</h2>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white border border-gray-300 rounded-lg">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="py-3 px-4 border-b text-left text-sm font-semibold text-gray-600">Year</th>
+                                    <th class="py-3 px-4 border-b text-left text-sm font-semibold text-gray-600">Tuition Fee (₹)</th>
+                                    <th class="py-3 px-4 border-b text-left text-sm font-semibold text-gray-600">Exam Fee (₹)</th>
+                                    <th class="py-3 px-4 border-b text-left text-sm font-semibold text-gray-600">Other Fees (₹)</th>
+                                    <th class="py-3 px-4 border-b text-left text-sm font-semibold text-gray-600">Total (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for fee in trade.list %}
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="py-3 px-4 border-b text-gray-700">{{ fee.year }}</td>
+                                        <td class="py-3 px-4 border-b text-gray-700">{{ fee.tution_fee | floatformat:2 }}</td>
+                                        <td class="py-3 px-4 border-b text-gray-700">{{ fee.exam_fee | floatformat:2 }}</td>
+                                        <td class="py-3 px-4 border-b text-gray-700">{{ fee.other_fees | floatformat:2 }}</td>
+                                        <td class="py-3 px-4 border-b font-bold text-green-600">
+                                            {{ fee.tution_fee|add:fee.exam_fee|add:fee.other_fees | floatformat:2 }}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-lg text-center py-10 text-gray-500">The fee structure has not been uploaded yet. Please check back later.</p>
+    {% endif %}
+
+{% endblock content %}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Govt ITI, Malavalli - Skill India. Empowering Youth.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'iti-blue': '#1e3a8a', 
+                        'iti-light': '#3b82f6', 
+                        'iti-bg': '#f3f4f6', 
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for professional look and feel */
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="font-sans bg-iti-bg text-gray-800">
+
+    {% load static %} 
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{% url 'home' %}" class="text-2xl font-extrabold text-iti-blue tracking-tight">
+                    Govt ITI, <span class="text-iti-light">Malavalli</span>
+                </a>
+
+                <nav class="hidden md:flex space-x-8">
+                    <a href="{% url 'home' %}#trades" class="text-gray-600 hover:text-iti-light transition duration-150 py-2">Trades & Courses</a>
+                    <a href="{% url 'home' %}#admission" class="text-gray-600 hover:text-iti-light transition duration-150 py-2">Admission</a>
+                    <a href="{% url 'home' %}#placement" class="text-gray-600 hover:text-iti-light transition duration-150 py-2">Placements</a>
+                    <a href="{% url 'home' %}#infrastructure" class="text-gray-600 hover:text-iti-light transition duration-150 py-2">Infrastructure</a>
+                    <a href="{% url 'home' %}#contact" class="text-gray-600 hover:text-iti-light transition duration-150 py-2">Contact</a>
+                </nav>
+
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="{% url 'home' %}#trades" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-iti-bg">Trades & Courses</a>
+                <a href="{% url 'home' %}#admission" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-iti-bg">Admission</a>
+                <a href="{% url 'home' %}#placement" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-iti-bg">Placements</a>
+                <a href="{% url 'home' %}#infrastructure" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-iti-bg">Infrastructure</a>
+                <a href="{% url 'home' %}#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-iti-bg">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    <footer id="contact" class="bg-iti-blue text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="col-span-2 md:col-span-1">
+                    <h4 class="text-2xl font-extrabold mb-4">Govt ITI, Malavalli</h4>
+                    <p class="text-gray-300 text-sm">Approved by NCVT, Ministry of Skill Development.</p>
+                </div>
+
+                <div>
+                    <h5 class="text-lg font-semibold mb-4 text-iti-light">Quick Links</h5>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="{% url 'home' %}#trades" class="hover:text-white transition duration-150">All Trade Details</a></li>
+                        <li><a href="{% url 'staff_list' %}" class="hover:text-white transition duration-150">Staff & Instructors</a></li>
+                        <li><a href="{% url 'fee_structure_list' %}" class="hover:text-white transition duration-150">Fee Structure</a></li>
+                        <li><a href="https://ncvtmis.gov.in/" target="_blank" class="hover:text-white transition duration-150">Official NCVT Site</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="text-lg font-semibold mb-4 text-iti-light">Admission</h5>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="{% url 'how_to_apply' %}" class="hover:text-white transition duration-150">How to Apply</a></li>
+                        <li><a href="{% url 'required_documents' %}" class="hover:text-white transition duration-150">Documents Required</a></li>
+                        <li><a href="{% url 'apply' %}" class="hover:text-white transition duration-150 font-bold">Apply Online</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-lg font-semibold mb-4 text-iti-light">Contact</h5>
+                    <p class="text-gray-300">Govt ITI, Behind KSRTC Bus Stand,</p>
+                    <p class="text-gray-300">Opposite Munsiff Court, Malavalli Town, Mandya.</p>
+                    <p class="text-gray-300 mt-2">Phone: (91) 98765 43210 (Main Office)</p>
+                    <p class="text-gray-300">Email: iti.malavalli@gov.in</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700 text-center text-sm text-gray-400">
+                &copy; 2025 Govt Industrial Training Institute, Malavalli. Developed under Skill India Initiative.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+
+            const toggleMenu = () => {
+                menu.classList.toggle('hidden');
+                if (!menu.classList.contains('hidden')) {
+                    menu.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            };
+            button.addEventListener('click', toggleMenu);
+
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!menu.classList.contains('hidden')) {
+                        menu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Removed the extra button listener, assuming the mobile links are <a> tags now.
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="max-w-4xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-extrabold text-gray-900 mb-6">
+            How to Apply for Admission
+        </h1>
+        <p class="text-lg text-gray-600 mb-8">
+            Follow these simple steps to successfully submit your application for the current academic session at Govt ITI, Malavalli.
+        </p>
+
+        <ol class="space-y-8">
+            {# STEP 1: Research and Selection #}
+            <li class="relative flex items-start">
+                <div class="flex-shrink-0">
+                    <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">1</div>
+                </div>
+                <div class="ml-4 pt-1">
+                    <h3 class="text-xl font-semibold text-gray-900">Review Available Trades</h3>
+                    <p class="mt-1 text-gray-700">
+                        Check the <a href="{% url 'trades_list' %}" class="text-blue-600 hover:underline font-medium">Trades & Courses</a> page to understand the duration and eligibility criteria for courses like Fitter, Electronic Mechanic, etc. Make sure your qualifications match the trade requirements.
+                    </p>
+                </div>
+            </li>
+
+            {# STEP 2: Document Preparation #}
+            <li class="relative flex items-start">
+                <div class="flex-shrink-0">
+                    <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">2</div>
+                </div>
+                <div class="ml-4 pt-1">
+                    <h3 class="text-xl font-semibold text-gray-900">Prepare Required Documents</h3>
+                    <p class="mt-1 text-gray-700">
+                        Gather all necessary documents such as your SSLC/10th Mark Sheet, Caste/Income Certificate (if applicable), and recent passport-size photos. Refer to the <a href="{% url 'required_documents' %}" class="text-blue-600 hover:underline font-medium">Documents Required</a> section for a complete checklist.
+                    </p>
+                </div>
+            </li>
+
+            {# STEP 3: Online Application #}
+            <li class="relative flex items-start">
+                <div class="flex-shrink-0">
+                    <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">3</div>
+                </div>
+                <div class="ml-4 pt-1">
+                    <h3 class="text-xl font-semibold text-gray-900">Fill and Submit the Online Form</h3>
+                    <p class="mt-1 text-gray-700">
+                        Navigate to the <a href="{% url 'apply' %}" class="text-blue-600 hover:underline font-medium">Apply Online</a> page and fill in all personal, academic, and preference details accurately. Double-check all entries before submission.
+                    </p>
+                </div>
+            </li>
+
+            {# STEP 4: Application Fee and Printout #}
+            <li class="relative flex items-start">
+                <div class="flex-shrink-0">
+                    <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">4</div>
+                </div>
+                <div class="ml-4 pt-1">
+                    <h3 class="text-xl font-semibold text-gray-900">Application Fee Payment</h3>
+                    <p class="mt-1 text-gray-700">
+                        Pay the non-refundable application fee as specified on the application form. After successful payment, download and print a copy of your submitted application form for future reference.
+                    </p>
+                </div>
+            </li>
+
+            {# STEP 5: Counseling and Admission #}
+            <li class="relative flex items-start">
+                <div class="flex-shrink-0">
+                    <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">5</div>
+                </div>
+                <div class="ml-4 pt-1">
+                    <h3 class="text-xl font-semibold text-gray-900">Attend Counseling (If Selected)</h3>
+                    <p class="mt-1 text-gray-700">
+                        Shortlisted candidates will be contacted for the counseling process. You must attend this round with all original documents for verification to secure your admission.
+                    </p>
+                </div>
+            </li>
+        </ol>
+
+        <div class="mt-12 p-6 bg-yellow-50 border-l-4 border-yellow-500 text-yellow-800">
+            <h4 class="font-bold">Important Note:</h4>
+            <p class="text-sm mt-1">
+                Admission is provisional and subject to verification of all original documents and availability of seats in the preferred trade.
+            </p>
+        </div>
+
+    </div>
+{% endblock content %}

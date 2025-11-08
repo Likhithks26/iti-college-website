@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-32 bg-white text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <svg class="w-16 h-16 mx-auto text-green-500 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <h1 class="text-4xl font-extrabold text-iti-blue mb-4">Application Submitted Successfully!</h1>
+        <p class="text-xl text-gray-600 mb-8">
+            Thank you for applying to Govt ITI, Malavalli. Your application is under review. You will be contacted regarding the next steps (counselling/shortlisting).
+        </p>
+        <a href="{% url 'home' %}" class="px-8 py-3 bg-iti-light text-white font-semibold rounded-lg hover:bg-iti-blue transition duration-300 card-shadow">
+            Return to Homepage
+        </a>
+    </div>
+</section>
+{% endblock content %}

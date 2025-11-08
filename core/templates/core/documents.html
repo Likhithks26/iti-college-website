@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-bold text-gray-900 mb-8 text-center">Required Documents for Admission</h1>
+
+    {% if documents %}
+        <div class="bg-white shadow-xl rounded-lg overflow-hidden">
+            <ul class="divide-y divide-gray-200">
+                {% for doc in documents %}
+                <li class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition duration-150">
+                    <span class="text-lg font-medium text-gray-700">{{ forloop.counter }}. {{ doc.name }}</span>
+                    <span class="text-sm text-blue-600 font-semibold px-3 py-1 bg-blue-100 rounded-full">
+                        {{ doc.status }}
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <div class="p-10 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-700 rounded-lg">
+            <p class="font-bold mb-2">Information Pending</p>
+            <p>The list of required documents is currently being updated. Please check back later or contact the admission office.</p>
+        </div>
+    {% endif %}
+
+    <div class="mt-8 text-center">
+        <a href="{% url 'apply' %}" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-iti-light hover:bg-blue-700 transition duration-300">
+            Proceed to Application Form
+        </a>
+    </div>
+</div>
+{% endblock content %}
